@@ -132,7 +132,7 @@ export function FileUpload({
       <input
         ref={inputRef}
         type="file"
-        accept=".pdf,application/pdf"
+        accept={`${DOCUMENT_RULES.extensionLabel},${DOCUMENT_RULES.acceptedMimeType}`}
         className="hidden"
         onChange={handleInputChange}
         disabled={disabled}

@@ -16,8 +16,8 @@ A simple, responsive document upload and processing interface built for the Arov
 Prerequisites: Node.js `20.19+` or `22.12+` (required by Vite 8) and npm.
 
 ```bash
-git clone <your-repository-url>
-cd document-processing-portal
+git clone https://github.com/mukundaparajuli/document-processing.git
+cd document-processing
 npm install
 ```
 
