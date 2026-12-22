@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Document Processing Portal">
+  <rect width="32" height="32" rx="8" fill="#375570" />
+  <path
+    d="M11 8.5h6.5L21 12v11.5H11z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M17.5 8.5V12H21M13.75 16h4.5M13.75 19h4.5M13.75 22h2.75"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

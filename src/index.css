@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-canvas: #edf1f5;
+  --color-canvas-soft: #f5f7fa;
+
+  --color-ink-950: #14202d;
+  --color-ink-900: #1b2938;
+  --color-ink-800: #28394b;
+  --color-ink-700: #3a4c60;
+  --color-ink-600: #4d6075;
+  --color-ink-500: #5f7185;
+  --color-ink-400: #8797a9;
+
+  --color-line: #d6dfe8;
+  --color-line-soft: #e6ecf2;
+
+  --color-brand-50: #f1f5f9;
+  --color-brand-100: #e3ebf2;
+  --color-brand-200: #c9d8e5;
+  --color-brand-300: #a6bfd3;
+  --color-brand-400: #7c9cb8;
+  --color-brand-500: #5a7f9e;
+  --color-brand-600: #446886;
+  --color-brand-700: #375570;
+  --color-brand-800: #2d455b;
+  --color-brand-900: #273a4c;
+
+  --color-success-50: #eff7f3;
+  --color-success-100: #dceee5;
+  --color-success-200: #b9dccb;
+  --color-success-700: #286554;
+  --color-success-800: #235347;
+  --color-success-900: #1d4239;
+
+  --color-danger-50: #fcf4f3;
+  --color-danger-100: #f7e4e2;
+  --color-danger-200: #efc9c5;
+  --color-danger-600: #b24a42;
+  --color-danger-700: #9b3c35;
+  --color-danger-800: #83342f;
+  --color-danger-900: #6d2d29;
+
+  --shadow-card:
+    0 1px 2px rgba(20, 32, 45, 0.04),
+    0 18px 40px -28px rgba(20, 32, 45, 0.28);
+  --shadow-tile: 0 1px 2px rgba(20, 32, 45, 0.05);
+  --shadow-button:
+    0 1px 2px rgba(20, 32, 45, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(
+        70rem 24rem at 50% -10rem,
+        rgba(68, 104, 134, 0.12),
+        transparent 65%
+      ),
+      linear-gradient(180deg, #f6f8fb 0%, #edf1f5 52%, #e8edf3 100%);
+    background-attachment: fixed;
+    color: var(--color-ink-800);
+    font-family: var(--font-sans);
+    font-weight: 450;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-ink-950);
+  }
+}
