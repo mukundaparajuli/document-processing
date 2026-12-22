@@ -67,7 +67,7 @@ export default function App() {
                 onClick={processSelectedFile}
                 disabled={!selectedFile || isProcessing}
                 aria-busy={isProcessing}
-                className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:bg-canvas-soft disabled:text-ink-500 sm:w-auto"
+                className="mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:bg-canvas-soft disabled:text-ink-500 sm:w-auto"
               >
                 {isProcessing ? (
                   <LoaderCircle
