@@ -1,110 +1,24 @@
-import { useRef, useState } from "react";
 import { FileCheck2, FileText, LoaderCircle } from "lucide-react";
 import { ConfirmRemoveDialog } from "./components/ConfirmRemoveDialog";
 import { FileUpload } from "./components/FileUpload";
 import { ProcessingStatus } from "./components/ProcessingStatus";
-import { processDocument } from "./services/mockApi";
-import type { ProcessResult } from "./services/mockApi";
-import type { UploadStatus } from "./types";
-import { validatePdfFile } from "./utils/fileValidation";
-
-const UNEXPECTED_ERROR_MESSAGE =
-  "An unexpected error occurred while processing the document. Please try again.";
-
-function getErrorMessage(error: unknown): string {
-  if (error instanceof Error && error.message.trim().length > 0) {
-    return error.message;
-  }
-
-  return UNEXPECTED_ERROR_MESSAGE;
-}
+import { useDocumentProcessor } from "./hooks/useDocumentProcessor";
 
 export default function App() {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [status, setStatus] = useState<UploadStatus>("idle");
-  const [result, setResult] = useState<ProcessResult | null>(null);
-  const [validationError, setValidationError] = useState<string | null>(null);
-  const [processingError, setProcessingError] = useState<string | null>(null);
-  const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false);
-  const processingRef = useRef(false);
-
-  const isProcessing = status === "processing";
-
-  const resetProcessingState = (): void => {
-    setStatus("idle");
-    setResult(null);
-    setProcessingError(null);
-  };
-
-  const handleFileSelected = (file: File): void => {
-    if (processingRef.current) {
-      return;
-    }
-
-    const error = validatePdfFile(file);
-
-    // Any new selection attempt clears the previous file, result, and error.
-    // An invalid file therefore leaves no valid file selected for processing.
-    setIsRemoveDialogOpen(false);
-    setSelectedFile(error ? null : file);
-    setValidationError(error);
-    resetProcessingState();
-  };
-
-  const handleRequestRemove = (): void => {
-    if (processingRef.current || !selectedFile) {
-      return;
-    }
-
-    setIsRemoveDialogOpen(true);
-  };
-
-  const handleCancelRemove = (): void => {
-    setIsRemoveDialogOpen(false);
-  };
-
-  const handleConfirmRemove = (): void => {
-    if (processingRef.current) {
-      setIsRemoveDialogOpen(false);
-      return;
-    }
-
-    setIsRemoveDialogOpen(false);
-    setSelectedFile(null);
-    setValidationError(null);
-    resetProcessingState();
-  };
-
-  const runProcessing = async (): Promise<void> => {
-    const file = selectedFile;
-
-    // The ref guard prevents duplicate submissions even before React re-renders.
-    if (!file || processingRef.current) {
-      return;
-    }
-
-    processingRef.current = true;
-    setIsRemoveDialogOpen(false);
-    setStatus("processing");
-    setResult(null);
-    setProcessingError(null);
-
-    try {
-      const processedResult = await processDocument(file);
-      setResult(processedResult);
-      setStatus("complete");
-    } catch (error: unknown) {
-      setResult(null);
-      setProcessingError(getErrorMessage(error));
-      setStatus("failed");
-    } finally {
-      processingRef.current = false;
-    }
-  };
-
-  const handleProcess = (): void => {
-    void runProcessing();
-  };
+  const {
+    selectedFile,
+    status,
+    result,
+    validationError,
+    processingError,
+    isProcessing,
+    isRemoveDialogOpen,
+    selectFile,
+    requestRemove,
+    cancelRemove,
+    confirmRemove,
+    processSelectedFile,
+  } = useDocumentProcessor();
 
   return (
     <div className="flex min-h-screen flex-col text-ink-800">
@@ -144,13 +58,13 @@ export default function App() {
                 selectedFile={selectedFile}
                 validationError={validationError}
                 disabled={isProcessing}
-                onFileSelected={handleFileSelected}
-                onRequestRemove={handleRequestRemove}
+                onFileSelected={selectFile}
+                onRequestRemove={requestRemove}
               />
 
               <button
                 type="button"
-                onClick={handleProcess}
+                onClick={processSelectedFile}
                 disabled={!selectedFile || isProcessing}
                 aria-busy={isProcessing}
                 className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:bg-canvas-soft disabled:text-ink-500 sm:w-auto"
@@ -173,7 +87,7 @@ export default function App() {
             result={result}
             error={processingError}
             hasSelectedFile={selectedFile !== null}
-            onRetry={handleProcess}
+            onRetry={processSelectedFile}
           />
         </div>
       </main>
@@ -181,8 +95,8 @@ export default function App() {
       <ConfirmRemoveDialog
         open={isRemoveDialogOpen && selectedFile !== null}
         fileName={selectedFile?.name ?? ""}
-        onCancel={handleCancelRemove}
-        onConfirm={handleConfirmRemove}
+        onCancel={cancelRemove}
+        onConfirm={confirmRemove}
       />
     </div>
   );

@@ -1,6 +1,6 @@
 import { CircleAlert, LoaderCircle, RotateCcw } from "lucide-react";
-import type { ProcessResult } from "../services/mockApi";
-import type { UploadStatus } from "../types";
+import type { ProcessResult, UploadStatus } from "../types";
+import { UNEXPECTED_PROCESSING_ERROR_MESSAGE } from "../utils/errors";
 import { DocumentResult } from "./DocumentResult";
 
 interface ProcessingStatusProps {
@@ -24,9 +24,6 @@ const STATUS_TEXT_CLASSES: Record<UploadStatus, string> = {
   complete: "text-success-700",
   failed: "text-danger-700",
 };
-
-const FALLBACK_ERROR_MESSAGE =
-  "An unexpected error occurred while processing the document. Please try again.";
 
 export function ProcessingStatus({
   status,
@@ -94,7 +91,7 @@ export function ProcessingStatus({
                   Processing failed
                 </p>
                 <p className="mt-1 break-words text-sm text-danger-800">
-                  {error ?? FALLBACK_ERROR_MESSAGE}
+                  {error ?? UNEXPECTED_PROCESSING_ERROR_MESSAGE}
                 </p>
               </div>
             </div>

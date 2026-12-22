@@ -7,6 +7,7 @@ import {
   FolderOpen,
   X,
 } from "lucide-react";
+import { DOCUMENT_RULES, MAX_FILE_SIZE_LABEL } from "../config/documentRules";
 import { formatFileSize } from "../utils/fileValidation";
 
 interface FileUploadProps {
@@ -167,7 +168,8 @@ export function FileUpload({
         </button>
 
         <p id={helpId} className="mt-3 text-xs text-ink-500">
-          PDF only &middot; Maximum file size 10 MB
+          {DOCUMENT_RULES.formatLabel} only &middot; Maximum file size{" "}
+          {MAX_FILE_SIZE_LABEL}
         </p>
       </div>
 

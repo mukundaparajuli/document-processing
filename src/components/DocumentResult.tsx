@@ -1,5 +1,5 @@
 import { CircleCheck } from "lucide-react";
-import type { ProcessResult } from "../services/mockApi";
+import type { ProcessResult } from "../types";
 
 interface DocumentResultProps {
   result: ProcessResult;

@@ -55,6 +55,12 @@ You can also run the type checker on its own with `npm run typecheck`.
 
 The processing request is handled by `src/services/mockApi.ts`, which is included exactly as provided in the assessment. It waits two seconds and then randomly fails approximately **30% of the time** with the message `Processing failed. Please try again.`; otherwise it returns a generated document ID and page count based on the file size. There is no backend or database, so results are not persisted and a page refresh resets the application.
 
+The UI talks to the API only through `src/services/documentService.ts`. To connect a real backend, replace the implementation there without changing components or state logic.
+
+### Configuration
+
+Upload constraints (accepted MIME type, extension, format label, and maximum size) live in `src/config/documentRules.ts`. Validation messages and the upload hint are generated from those values, so the limit only needs to be changed in one place.
+
 ## Project Structure
 
 ```text
@@ -67,9 +73,15 @@ The processing request is handled by `src/services/mockApi.ts`, which is include
 │   │   ├── DocumentResult.tsx
 │   │   ├── FileUpload.tsx
 │   │   └── ProcessingStatus.tsx
+│   ├── config/
+│   │   └── documentRules.ts
+│   ├── hooks/
+│   │   └── useDocumentProcessor.ts
 │   ├── services/
+│   │   ├── documentService.ts
 │   │   └── mockApi.ts
 │   ├── utils/
+│   │   ├── errors.ts
 │   │   └── fileValidation.ts
 │   ├── App.tsx
 │   ├── index.css
