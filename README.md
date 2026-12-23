@@ -96,7 +96,6 @@ Upload constraints (accepted MIME type, extension, format label, and maximum siz
 
 ## Deployment
 
-The app is a static Vite site and can be deployed to Vercel or Netlify without a backend. Use:
+The application is deployed on Vercel and is publicly accessible.
 
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
+**Live Demo:** https://document-processing-tau.vercel.app/
